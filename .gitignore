@@ -10,7 +10,71 @@ compile_commands.json
 CTestTestfile.cmake
 _deps
 CMakeUserPresets.json
+# CMake & Build Directories
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Testing/
 
+# Compiled Binaries & Libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+
+# Debug Symbols & Core Dumps
+*.dSYM/
+*.pdb
+*.ilk
+*.exp
+core
+core.*
+vgcore.*
+
+# Static Analysis & Linter Caches
+.cache/
+.clangd/
+.clang-tidy
+*.plist
+
+# Coverage Reports
+*.gcno
+*.gcda
+*.gcov
+coverage/
+lcov.info
+
+# Packaging & Archives (like vts-starter.zip)
+*.zip
+*.tar.gz
+
+# Editor & OS Files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+*.pem
+*.key
 # CLion
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
