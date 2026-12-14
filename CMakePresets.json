@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "configurePresets": [
+    { "name": "base", "hidden": true, "binaryDir": "${sourceDir}/build/${presetName}" },
+    { "name": "dev", "inherits": "base", "generator": "Ninja",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "VTS_SANITIZE": "ON" } },
+    { "name": "tidy", "inherits": "base", "generator": "Ninja",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "VTS_CLANG_TIDY": "ON" } },
+    { "name": "release", "inherits": "base", "generator": "Ninja",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "windows", "inherits": "base" }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "tidy", "configurePreset": "tidy" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "windows", "configurePreset": "windows", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    { "name": "dev", "configurePreset": "dev", "output": { "outputOnFailure": true } },
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "windows", "configurePreset": "windows", "configuration": "Debug",
+      "output": { "outputOnFailure": true } }
+  ]
+}
