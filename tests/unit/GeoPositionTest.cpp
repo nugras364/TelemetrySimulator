@@ -19,6 +19,7 @@ void expectError(const GeoPosition::Result& result, PositionError expected) {
 }
 
 TEST(GeoPosition, KeepsValidValues) {
+    // Verifies: FR-002
     const auto result = GeoPosition::create(69.12, -105.06, 12.5);
 
     ASSERT_TRUE(std::holds_alternative<GeoPosition>(result));
@@ -29,21 +30,25 @@ TEST(GeoPosition, KeepsValidValues) {
 }
 
 TEST(GeoPosition, AcceptsExactBoundaries) {
+    // Verifies: FR-002
     EXPECT_TRUE(std::holds_alternative<GeoPosition>(GeoPosition::create(90.0, 180.0, 0.0)));
     EXPECT_TRUE(std::holds_alternative<GeoPosition>(GeoPosition::create(-90.0, -180.0, 0.0)));
 }
 
 TEST(GeoPosition, RejectsOutOfRangeLatitude) {
+    // Verifies: FR-009
     expectError(GeoPosition::create(90.0001, 0.0, 0.0), PositionError::LatitudeOutOfRange);
     expectError(GeoPosition::create(-90.0001, 0.0, 0.0), PositionError::LatitudeOutOfRange);
 }
 
 TEST(GeoPosition, RejectsOutOfRangeLongitude) {
+    // Verifies: FR-009
     expectError(GeoPosition::create(0.0, 180.0001, 0.0), PositionError::LongitudeOutOfRange);
     expectError(GeoPosition::create(0.0, -180.0001, 0.0), PositionError::LongitudeOutOfRange);
 }
 
 TEST(GeoPosition, RejectsNonFiniteValues) {
+    // Verifies: FR-009
     expectError(GeoPosition::create(kNaN, 0.0, 0.0), PositionError::NotFinite);
     expectError(GeoPosition::create(0.0, kInf, 0.0), PositionError::NotFinite);
     expectError(GeoPosition::create(0.0, 0.0, kNaN), PositionError::NotFinite);
