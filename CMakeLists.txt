@@ -42,12 +42,20 @@ if(VTS_CLANG_TIDY)
   set(CMAKE_CXX_CLANG_TIDY ${CLANG_TIDY_EXE})
 endif()
 
-add_library(vts_domain src/domain/GeoPosition.cpp)
+add_library(vts_domain
+  src/domain/GeoPosition.cpp
+  src/domain/Heading.cpp
+  src/domain/Speed.cpp
+)
 target_include_directories(vts_domain PUBLIC include)
 target_link_libraries(vts_domain PRIVATE vts_warnings)
 
 if(BUILD_TESTING)
-  add_executable(vts_unit_tests tests/unit/GeoPositionTest.cpp)
+  add_executable(vts_unit_tests
+    tests/unit/GeoPositionTest.cpp
+    tests/unit/HeadingTest.cpp
+    tests/unit/SpeedTest.cpp
+  )
   target_link_libraries(vts_unit_tests PRIVATE vts_domain vts_warnings GTest::gtest_main)
   include(GoogleTest)
   gtest_discover_tests(vts_unit_tests)
