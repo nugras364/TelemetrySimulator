@@ -20,6 +20,7 @@ void expectError(const Heading::Result& result, HeadingError expected) {
 }
 
 TEST(Heading, KeepsValidValue) {
+    // Verifies: FR-004
     const auto result = Heading::create(180.5);
 
     ASSERT_TRUE(std::holds_alternative<Heading>(result));
@@ -27,23 +28,27 @@ TEST(Heading, KeepsValidValue) {
 }
 
 TEST(Heading, AcceptsBoundaries) {
+    // Verifies: FR-004 FR-011
     EXPECT_TRUE(std::holds_alternative<Heading>(Heading::create(0.0)));
     EXPECT_TRUE(std::holds_alternative<Heading>(Heading::create(359.999)));
     EXPECT_TRUE(std::holds_alternative<Heading>(Heading::create(std::nextafter(360.0, 0.0))));
 }
 
 TEST(Heading, RejectsOutOfRangeValues) {
+    // Verifies: FR-011
     expectError(Heading::create(360.0), HeadingError::OutOfRange);
     expectError(Heading::create(-0.001), HeadingError::OutOfRange);
 }
 
 TEST(Heading, RejectsNonFiniteValues) {
+    // Verifies: FR-011
     expectError(Heading::create(kNaN), HeadingError::NotFinite);
     expectError(Heading::create(kInf), HeadingError::NotFinite);
     expectError(Heading::create(-kInf), HeadingError::NotFinite);
 }
 
 TEST(Heading, StoresNegativeZeroAsPositiveZero) {
+    // Verifies: FR-004
     const auto result = Heading::create(-0.0);
 
     ASSERT_TRUE(std::holds_alternative<Heading>(result));

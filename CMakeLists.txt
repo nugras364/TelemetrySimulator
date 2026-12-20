@@ -8,6 +8,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(VTS_SANITIZE "Build with AddressSanitizer and UBSan (GCC/Clang)" OFF)
 option(VTS_CLANG_TIDY "Run clang-tidy on project sources" OFF)
+option(VTS_COVERAGE "Build with gcov/lcov coverage instrumentation (GCC/Clang)" OFF)
 
 # Third-party code is fetched first so that our strict flags never apply to it.
 include(FetchContent)
@@ -27,6 +28,11 @@ endif()
 if(VTS_SANITIZE AND NOT MSVC)
   add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
   add_link_options(-fsanitize=address,undefined)
+endif()
+
+if(VTS_COVERAGE AND NOT MSVC)
+  add_compile_options(--coverage -O0)
+  add_link_options(--coverage)
 endif()
 
 add_library(vts_warnings INTERFACE)
