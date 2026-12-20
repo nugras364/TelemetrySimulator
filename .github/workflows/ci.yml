@@ -12,8 +12,40 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build clang-tidy clang-format
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build clang-tidy clang-format lcov
       - run: ./scripts/check.sh
+      - name: Coverage (src/domain >= 90%)
+        run: |
+          cmake --preset coverage
+          cmake --build --preset coverage
+          ctest --preset coverage
+          lcov --capture --directory build/coverage --output-file build/coverage/coverage.info --ignore-errors mismatch
+          lcov --extract build/coverage/coverage.info '*/src/domain/*' --output-file build/coverage/domain.info
+          lcov --summary build/coverage/domain.info
+          python3 - << 'PY'
+          from pathlib import Path
+
+          info = Path("build/coverage/domain.info").read_text()
+          lf_total = 0
+          lh_total = 0
+          current = None
+          for line in info.splitlines():
+              if line.startswith("SF:"):
+                  current = line[3:]
+              elif line.startswith("LF:"):
+                  lf = int(line[3:])
+                  lf_total += lf
+              elif line.startswith("LH:"):
+                  lh = int(line[3:])
+                  lh_total += lh
+                  pct = (100.0 * lh / lf) if lf > 0 else 0.0
+                  print(f"  {current}: {lh}/{lf} ({pct:.1f}%)")
+          total_pct = (100.0 * lh_total / lf_total) if lf_total > 0 else 0.0
+          print(f"TOTAL src/domain: {lh_total}/{lf_total} ({total_pct:.1f}%)")
+          assert lf_total > 0, "No instrumented lines found in src/domain"
+          assert total_pct >= 90.0, f"Coverage {total_pct:.1f}% is below 90.0%"
+          print("Coverage gate passed (>= 90.0%).")
+          PY
 
   windows:
     runs-on: windows-2025
